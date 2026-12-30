@@ -21,21 +21,20 @@ function Search({ setInfo }) {
   };
 
   let getWeatherInfo = async (city) => {
-    const API_KEY = import.meta.env.VITE_WEATHER_API_KEY;
+    const WEATHER_API_URL = import.meta.env.VITE_WEATHER_API_URL;
     const res = await fetch(
-      `https://api.weatherapi.com/v1/current.json?key=${API_KEY}&q=${city}`,
+      `${WEATHER_API_URL}?q=${encodeURIComponent(city)}`,
     );
 
     if (!res.ok) throw new Error("City not found or request failed");
     const data = await res.json();
 
-    console.log(data);
     return {
       city: data.location.name,
       temp: data.current.temp_c,
       feelslike: data.current.feelslike_c,
       humidity: data.current.humidity,
-      latsUpdated: data.current.last_updated,
+      lastUpdated: data.current.last_updated,
       conditionText: data.current.condition.text,
       conditionIcon: data.current.condition.icon.replace("64x64", "128x128"),
       chanceOfRain: data.current.chance_of_rain,

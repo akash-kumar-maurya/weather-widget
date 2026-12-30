@@ -29,7 +29,7 @@ function Show({info}) {
             Chance of rain: {info.chanceOfRain}%
           </Typography>
           <Typography variant="caption">
-            Last updated: {info.latsUpdated}
+            Last updated: {info.lastUpdated}
           </Typography>
         </CardContent>
       </Card>
